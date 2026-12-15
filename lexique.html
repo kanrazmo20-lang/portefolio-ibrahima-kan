@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexique - Ibrahima Kan</title>
+<meta name="description" content="Les mots techniques du portfolio expliqués simplement.">
+<script>document.documentElement.className = "js";</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="entete">
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="marque" href="index.html">Ibrahima Kan</a>
+    <div class="liens">
+      <a href="index.html#apropos">À propos</a>
+      <a href="index.html#projets">Projets</a>
+      <a href="entreprise.html">Stage</a>
+      <a href="veille.html">Veille</a>
+      <a href="index.html#competences">Compétences</a>
+      <a href="tableau-e5.html">Tableau E5</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<div class="entete-projet">
+  <h1>Lexique</h1>
+  <p class="sous-titre">Les mots techniques du portfolio, expliqués simplement. Chaque mot : une définition courte et un exemple tiré de mes projets.</p>
+</div>
+
+<section style="padding-top:10px">
+  <h2>Bases de données</h2>
+  <div class="grille">
+    <div class="carte"><h3>MCD</h3><p>Un schéma qui montre ce qu'on veut ranger et comment les éléments sont liés. <em>Exemple : un employé appartient à une ligue.</em></p></div>
+    <div class="carte"><h3>SQL</h3><p>Le langage pour créer des tables et lire ou modifier les données. <em>Exemple : « crée la table employé ».</em></p></div>
+    <div class="carte"><h3>Table</h3><p>Un tableau de la base de données : une ligne par élément, une colonne par information. <em>Exemple : la table <code>creatures</code>.</em></p></div>
+    <div class="carte"><h3>Clé primaire</h3><p>Un numéro unique qui identifie chaque ligne. <em>Exemple : <code>id_employe</code>.</em></p></div>
+    <div class="carte"><h3>Clé étrangère</h3><p>Une colonne qui renvoie vers une ligne d'une autre table. Elle empêche de lier un employé à une ligue qui n'existe pas.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Projet de groupe</h2>
+  <div class="grille">
+    <div class="carte"><h3>Architecture 3-tiers</h3><p>Une application découpée en trois couches : ce que voit l'utilisateur, les règles, et les données. <em>Exemple : menus, ligues et employés, base de données.</em></p></div>
+    <div class="carte"><h3>Git et GitHub</h3><p>Git garde l'historique d'un projet ; GitHub le met en ligne pour que le groupe travaille ensemble.</p></div>
+    <div class="carte"><h3>Commit</h3><p>Un point de sauvegarde dans l'historique, avec un message qui dit ce qui a changé.</p></div>
+    <div class="carte"><h3>Pull request</h3><p>Une demande pour ajouter mon travail au projet commun. Le groupe la relit, puis l'accepte.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Laravel (Bestiaire et Morpion)</h2>
+  <div class="grille">
+    <div class="carte"><h3>Laravel</h3><p>Un outil en PHP qui fournit une structure toute prête pour fabriquer un site.</p></div>
+    <div class="carte"><h3>MVC</h3><p>Trois rôles : le <strong>modèle</strong> (les données), la <strong>vue</strong> (ce qu'on voit), le <strong>contrôleur</strong> (le chef d'orchestre).</p></div>
+    <div class="carte"><h3>Route</h3><p>Une adresse du site et la fonction qui répond. <em>Exemple : <code>/creatures</code> affiche la liste.</em></p></div>
+    <div class="carte"><h3>Contrôleur</h3><p>Il reçoit la demande de la page, demande les données au modèle et choisit la vue à afficher.</p></div>
+    <div class="carte"><h3>Modèle</h3><p>Une classe PHP qui représente une table. <em>Exemple : <code>Creature</code> pour la table <code>creatures</code>.</em></p></div>
+    <div class="carte"><h3>Vue (Blade)</h3><p>Un fichier qui fabrique la page HTML que l'utilisateur voit.</p></div>
+    <div class="carte"><h3>Migration</h3><p>Un fichier qui décrit la table à créer. Une commande la crée dans la base.</p></div>
+    <div class="carte"><h3>Seeder et factory</h3><p>Ils remplissent la base avec des données d'essai. <em>Exemple : 10 créatures au hasard.</em></p></div>
+    <div class="carte"><h3>CRUD</h3><p>Les 4 actions de base : créer, lire, modifier, supprimer.</p></div>
+    <div class="carte"><h3>Validation</h3><p>Vérifier ce que l'utilisateur écrit dans un formulaire avant d'enregistrer. <em>Exemple : nom obligatoire.</em></p></div>
+    <div class="carte"><h3>CSRF</h3><p>Une protection : un code secret dans le formulaire, qui empêche un autre site d'envoyer le formulaire à ma place.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Stage et veille</h2>
+  <div class="grille">
+    <div class="carte"><h3>WordPress</h3><p>Un outil pour créer et modifier un site web sans tout coder.</p></div>
+    <div class="carte"><h3>Hébergement (OVH)</h3><p>Un ordinateur toujours allumé qui garde le site et le rend visible sur internet.</p></div>
+    <div class="carte"><h3>Intelligence artificielle (IA)</h3><p>Un programme qui peut écrire, répondre ou faire des tâches à la place d'une personne.</p></div>
+    <div class="carte"><h3>Agent IA</h3><p>Une IA qui agit à la place de la personne, par exemple remplir un formulaire.</p></div>
+    <div class="carte"><h3>Serveur</h3><p>Un ordinateur toujours allumé qui répond aux demandes (afficher un site, envoyer un mail).</p></div>
+  </div>
+  <a class="retour" href="index.html">← Retour à l'accueil</a>
+</section>
+
+</main>
+
+<footer>© <span id="annee"></span> Ibrahima Kan · BTS SIO option SLAM · <a href="lexique.html">Lexique</a> · <a href="#top">Retour en haut</a></footer>
+<script src="js/main.js"></script>
+</body>
+</html>

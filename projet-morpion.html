@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projet Morpion Laravel - Ibrahima Kan</title>
+<meta name="description" content="Morpion en Laravel : parties et coups sauvegardés en base de données, historique, reprise et annulation du dernier coup.">
+<script>document.documentElement.className = "js";</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="entete">
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="marque" href="index.html">Ibrahima Kan</a>
+    <div class="liens">
+      <a href="index.html#apropos">À propos</a>
+      <a href="index.html#projets">Projets</a>
+      <a href="entreprise.html">Stage</a>
+      <a href="veille.html">Veille</a>
+      <a href="index.html#competences">Compétences</a>
+      <a href="tableau-e5.html">Tableau E5</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<div class="entete-projet">
+  <ul class="meta">
+    <li>Projet de formation · BTS SIO SLAM</li>
+    <li>18 novembre 2026</li>
+    <li>Laravel 13 · PHP · Git</li>
+  </ul>
+  <h1>Morpion Laravel</h1>
+  <p class="sous-titre">Un jeu de morpion dont chaque partie et chaque coup sont enregistrés dans une base de données.</p>
+</div>
+
+
+<section style="padding-top:10px">
+  <h2>Contexte et objectifs</h2>
+  <div class="deux-colonnes">
+    <div class="carte apparait">
+      <p>Après le TP guidé du Bestiaire, ce projet applique Laravel à un cas où le « métier » est plus riche qu'un simple catalogue : <strong>des règles de jeu</strong>. Il faut savoir qui joue, si une case est libre, si quelqu'un a gagné, et pouvoir reprendre une partie plus tard.</p>
+    </div>
+    <div class="carte apparait">
+      <h3>Ce que fait l'application</h3>
+      <ul class="liste-coches">
+        <li>Créer une nouvelle partie et jouer chacun son tour (X puis O).</li>
+        <li>Refuser un coup invalide : case occupée, partie terminée, position hors plateau.</li>
+        <li>Détecter la victoire (8 alignements possibles) ou le match nul.</li>
+        <li>Afficher l'historique des coups et annuler le dernier coup.</li>
+        <li>Lister les parties avec leur statut et reprendre une partie en cours.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<section>
+  <h2>Outils</h2>
+  <div class="carte apparait">
+    <span class="tag">Laravel 13</span><span class="tag">PHP</span><span class="tag">Eloquent</span><span class="tag">Blade</span><span class="tag">CSS et JavaScript (thème néon)</span><span class="tag">Git et GitHub</span>
+    <!-- ✏️ À COMPLÉTER : précise ta part dans le groupe et ce que tu as codé toi-même -->
+  </div>
+</section>
+
+
+
+
+
+<section>
+  <h2>Liens</h2>
+  <div class="carte apparait">
+    <ul class="liste-coches">
+      <li><a href="https://github.com/kanrazmo20-lang/morpion" target="_blank" rel="noopener">Code source sur GitHub</a></li>
+      <li><a href="https://github.com/kanrazmo20-lang/morpion/commit/c516e03" target="_blank" rel="noopener">Commit « Morpion Laravel » du 18/11/2026</a></li>
+    </ul>
+  </div>
+  <a class="retour" href="index.html#projets">← Retour aux projets</a>
+</section>
+
+</main>
+
+<footer>© <span id="annee"></span> Ibrahima Kan · BTS SIO option SLAM · <a href="lexique.html">Lexique</a> · <a href="#top">Retour en haut</a></footer>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+/* ==========================================================
+   Portfolio d'Ibrahima Kan - une seule feuille de style
+   Plan : 1) variables  2) base  3) navigation  4) accueil
+          5) sections et cartes  6) composants  7) veille / E5
+          8) animations  9) écrans étroits
+   ========================================================== */
+
+/* 1) Variables : on change une couleur ici, elle change partout */
+:root {
+  --fond: #f4f5f7;
+  --carte: #ffffff;
+  --encre: #14213d;
+  --texte: #1f2937;
+  --discret: #4b5563;
+  --ligne: #d5dae1;
+  --accent: #1f3a63;
+  --accent-fonce: #14284a;
+  --accent-clair: #e6ecf5;
+  --chaud: #f59e0b;
+  --rayon: 14px;
+}
+
+/* 2) Base */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+h1, h2, h3, h4 { color: var(--encre); line-height: 1.25; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.1rem); margin: 0 0 .6rem; }
+h3 { font-size: 1.25rem; margin: 0 0 .4rem; }
+h4 { font-size: 1.1rem; margin: 1rem 0 .2rem; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-fonce); }
+img { max-width: 100%; height: auto; }
+main { max-width: 1040px; margin: 0 auto; padding: 0 20px 50px; }
+section { padding: 3.5rem 0 1.5rem; }
+strong { color: var(--accent-fonce); }
+:focus-visible { outline: 3px solid var(--chaud); outline-offset: 3px; }
+.sous-titre { color: var(--discret); margin: 0 0 26px; max-width: 60ch; font-size: 1.15rem; }
+.retour { display: inline-block; margin: 26px 0 0; text-decoration: none; font-weight: 600; }
+
+/* 3) Navigation */
+.entete {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ligne);
+}
+.nav {
+  max-width: 1040px; margin: 0 auto; padding: 10px 20px;
+  display: flex; align-items: center; gap: 22px;
+}
+.marque { font-weight: 800; color: var(--encre); text-decoration: none; white-space: nowrap; }
+.marque::before {
+  content: "IK"; display: inline-grid; place-items: center;
+  width: 30px; height: 30px; margin-right: 8px; border-radius: 8px;
+  background: var(--accent); color: #fff; font-size: .8rem;
+}
+.liens { display: flex; gap: 18px; overflow-x: auto; white-space: nowrap; margin-left: auto; }
+.liens a { color: var(--texte); text-decoration: none; font-size: .95rem; padding: 4px 0; border-bottom: 2px solid transparent; }
+.liens a:hover, .liens a.actif { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* 4) Accueil (hero) */
+.hero {
+  background: var(--accent-clair);
+  border-bottom: 1px solid var(--ligne);
+}
+.hero-contenu {
+  max-width: 1040px; margin: 0 auto; padding: 70px 20px 60px;
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center;
+}
+.surtitre { color: var(--accent); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: .82rem; margin: 0 0 10px; }
+.hero h1 { margin: 0 0 14px; letter-spacing: -.01em; }
+.accroche { font-size: 1.3rem; margin: 0 0 20px; max-width: 34ch; }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.puces li { background: #fff; border: 1px solid var(--ligne); border-radius: 999px; padding: 3px 14px; font-size: .85rem; }
+
+.code {
+  margin: 0; padding: 20px 22px; border-radius: var(--rayon);
+  background: #0f172a; color: #e2e8f0; box-shadow: 0 14px 34px rgba(15, 23, 42, .25);
+  font: .88rem/1.7 ui-monospace, SFMono-Regular, Consolas, monospace;
+  overflow-x: auto;
+}
+.code .k { color: #93c5fd; }
+.code .s { color: #fcd34d; }
+.code .c { color: #94a3b8; }
+
+/* Le trajet d'une donnée, de la base à l'écran */
+.trajet { list-style: none; margin: 0; padding: 0; }
+.trajet li { position: relative; display: grid; gap: 2px; background: var(--carte); border: 2px solid var(--accent); border-radius: var(--rayon); padding: 14px 20px; }
+.trajet li + li { margin-top: 30px; }
+.trajet li + li::before { content: ""; position: absolute; left: 32px; top: -32px; height: 30px; border-left: 3px solid var(--accent); }
+.trajet b { color: var(--encre); }
+.trajet a { font-size: .95rem; }
+
+/* 5) Sections et cartes */
+.grille { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.carte {
+  background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon);
+  padding: 22px;
+}
+.carte p { margin: .4rem 0; }
+.carte > :first-child { margin-top: 0; }
+.date { color: var(--discret); font-size: .95rem; }
+
+.frise { border-left: 3px solid var(--ligne); margin: 26px 0 0 8px; padding-left: 24px; }
+.etape { position: relative; margin-bottom: 20px; }
+.etape::before {
+  content: ""; position: absolute; left: -34px; top: 6px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--accent); border: 3px solid var(--fond);
+}
+.etape h3 { margin: 0; }
+.etape p { margin: 3px 0 0; }
+
+/* Le trajet d'une donnée (fil rouge) */
+.flux { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; counter-reset: etape; }
+.flux .carte { position: relative; counter-increment: etape; }
+.flux .carte::before {
+  content: counter(etape); display: grid; place-items: center; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: .85rem; margin-bottom: 8px;
+}
+.flux .carte:not(:last-child)::after {
+  content: "\2192"; position: absolute; right: -27px; top: 50%; transform: translateY(-50%);
+  font-size: 1.4rem; color: var(--accent);
+}
+.voir { margin-top: 10px; font-size: .95rem; color: var(--discret); }
+
+/* 6) Composants */
+.tag { display: inline-block; background: var(--accent-clair); color: var(--accent-fonce); font-size: .95rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; margin: 6px 6px 0 0; }
+.btn {
+  display: inline-block; padding: .6rem 1.25rem; border-radius: 10px; margin: 4px 6px 4px 0;
+  background: var(--accent); color: #fff; font-weight: 600; text-decoration: none;
+}
+.btn:hover { background: var(--accent-fonce); color: #fff; }
+.btn.clair { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+.btn.clair:hover { background: var(--accent-clair); }
+
+.competences { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.competences ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.competences li { padding: 6px 0; border-bottom: 1px dashed var(--ligne); }
+.competences li:last-child { border-bottom: 0; }
+.preuve { display: block; color: var(--discret); font-size: .95rem; }
+
+details { background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 12px 20px; margin-top: 16px; }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+details[open] summary { margin-bottom: 8px; }
+
+.deux-colonnes { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
+.liste-coches { list-style: none; padding: 0; }
+.liste-coches li { padding-left: 1.5em; position: relative; margin: 6px 0; }
+.liste-coches li::before { content: "\2713"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+.entete-projet { padding: 52px 0 10px; }
+.entete-projet h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); margin: 0 0 8px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--discret); font-size: .92rem; margin: 0 0 14px; padding: 0; list-style: none; }
+
+pre.extrait {
+  margin: 10px 0; padding: 16px 18px; border-radius: 12px; background: #0f172a; color: #e2e8f0;
+  font: .85rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-x: auto;
+}
+code { background: var(--accent-clair); padding: 1px 6px; border-radius: 5px; font-size: .9em; }
+pre.extrait code, pre.code code { background: none; padding: 0; border-radius: 0; font-size: inherit; }
+
+.capture { margin: 0; border: 1px solid var(--ligne); border-radius: 12px; overflow: hidden; background: #fff; }
+.capture img { display: block; width: 100%; }
+.capture figcaption { padding: 8px 12px; font-size: .95rem; color: var(--discret); }
+.capture.vide {
+  display: flex; flex-direction: column; justify-content: center; text-align: center; min-height: 170px;
+  background: repeating-linear-gradient(45deg, #fafafa, #fafafa 10px, #f2f4f7 10px, #f2f4f7 20px);
+}
+.capture.vide img { display: none; }
+.capture.vide::before { content: "Capture à ajouter : " attr(data-fichier); padding: 14px; color: var(--discret); font-size: .9rem; }
+
+.question summary { color: var(--encre); }
+.question p { margin: 4px 0 0; }
+
+.tableau { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--carte); font-size: .93rem; }
+th, td { border: 1px solid var(--ligne); padding: 9px 12px; text-align: left; vertical-align: top; }
+th { background: var(--accent-clair); color: var(--encre); }
+td.coche { text-align: center; color: var(--accent); font-weight: 800; font-size: 1.1rem; }
+
+/* 7) Veille et actualités */
+.flux-veille { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.flux-veille span.boite { background: var(--accent-clair); border: 1px solid #cfd7ff; border-radius: 10px; padding: 6px 12px; font-size: .9rem; }
+.flux-veille span.fleche { color: var(--accent); font-weight: 700; }
+
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.filtres button {
+  font: inherit; font-size: .88rem; cursor: pointer; padding: 5px 14px; border-radius: 999px;
+  border: 1px solid var(--ligne); background: #fff; color: var(--texte);
+}
+.filtres button:hover { border-color: var(--accent); }
+.filtres button.actif { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.liste-actus { display: grid; gap: 18px; }
+.actu-tete { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 6px; }
+.etiquette { font-size: .76rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.etiq-cloud { background: #e0f7fa; color: #0e7490; }
+.etiq-cyber { background: #fee4e2; color: #b42318; }
+.etiq-ia { background: #f4ebff; color: #6941c6; }
+.etiq-infra { background: #fef0c7; color: #b54708; }
+.etiq-entreprise { background: #dcfae6; color: #067647; }
+.source { font-size: .95rem; color: var(--discret); }
+.actu details { box-shadow: none; background: #fafafa; }
+
+/* 8) Animations discrètes (seulement si JavaScript est actif) */
+.js .apparait { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.js .apparait.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .apparait { opacity: 1; transform: none; transition: none; }
+}
+
+footer { text-align: center; color: var(--discret); padding: 30px 20px; margin-top: 50px; border-top: 1px solid var(--ligne); font-size: .9rem; }
+
+/* 9) Tablettes et téléphones */
+@media (max-width: 860px) {
+  .hero-contenu { grid-template-columns: 1fr; padding-top: 44px; }
+  .flux { grid-template-columns: 1fr 1fr; }
+  .flux .carte:not(:last-child)::after { display: none; }
+  .deux-colonnes { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .nav { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .liens { margin-left: 0; width: 100%; }
+  .flux { grid-template-columns: 1fr; }
+  h2 { font-size: 1.5rem; }
+  /* le bloc de code du bandeau passe à la ligne au lieu d'être coupé */
+  pre.code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .82rem; padding: 16px 18px; }
+}
+
+
+.mots{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.5rem 0 .5rem;padding:0;list-style:none}
+.mots li{background:var(--accent);color:#fff;border-radius:6px;padding:.3rem .9rem;font-size:1.05rem;font-weight:600}
+.mots::before{content:"Mots-clés";font-size:.95rem;text-transform:uppercase;letter-spacing:.08em;color:var(--discret);font-weight:700;margin-right:.5rem}
